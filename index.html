@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>TVS Travel Hub</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script src="config.js"></script>
+<style>
+:root{--b:#1b3a8c;--r:#e31e24;--t:#1a2233;--m:#667085;--l:#e4e7ec;--bg:#f6f8fb}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--t);background:var(--bg)}
+h1{font-size:18px;color:#fff;margin:0;font-weight:700;line-height:1.2}
+#app{display:flex;min-height:100vh}#ct{flex:1;min-width:0}
+#sb{width:250px;flex:none;background:var(--b);border-right:4px solid var(--r);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:22px 0}
+.br{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:0 16px}.br h1{text-align:center}.lg{background:#fff;border-radius:10px;padding:12px;display:flex;justify-content:center}.lg img{max-height:72px;max-width:100%;height:auto;width:auto}
+#sb nav{display:flex;flex-direction:column;gap:4px;margin-top:28px}#sb nav.bt{margin-top:auto}
+#sb nav button{border:0;background:none;color:#cfd9f3;text-align:left;padding:12px 22px;font-weight:600;font-size:15px;border-left:4px solid transparent}
+#sb nav button:hover{background:#ffffff1a;color:#fff}#sb nav button.on{background:#ffffff26;color:#fff;border-left-color:var(--r)}
+@media(max-width:800px){#app{flex-direction:column}#sb{width:auto;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 0;border-right:0;border-bottom:4px solid var(--r)}#sb nav,#sb nav.bt{flex-direction:row;margin:0 0 0 auto}.br{flex-direction:row;align-items:center}.lg img{max-height:40px}}
+button{font:inherit;cursor:pointer}.pb{background:var(--b);color:#fff;border:0;border-radius:6px;padding:9px 18px;font-weight:600}
+.rb{background:var(--r);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-weight:600}
+.ob{background:#fff;color:var(--b);border:1px solid var(--b);border-radius:6px;padding:8px 14px}
+.lk{background:none;border:0;color:var(--b);padding:2px 4px;text-decoration:underline}.lk.x{color:var(--r)}
+main{padding:24px 32px}.hide{display:none}#add .card{max-width:1150px}
+.card{background:#fff;border:1px solid var(--l);border-top:3px solid var(--b);border-radius:8px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:17px;color:var(--b);border-left:4px solid var(--r);padding-left:10px}.m{color:var(--m)}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--m);gap:3px;position:relative}
+input,select{font:inherit;color:var(--t);border:1px solid #cfd4dc;border-radius:5px;padding:7px 9px;background:#fff;width:100%}
+input:focus,select:focus{outline:2px solid var(--b);outline-offset:-1px}
+.g,.g3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:12px}
+.blk{border:1px solid var(--l);border-left:4px solid var(--b);border-radius:6px;padding:14px;margin:12px 0}
+.bh{display:flex;justify-content:space-between;margin-bottom:10px;color:var(--b)}
+.tag{position:absolute;right:0;top:0;font-size:10px;background:#e8edf8;color:var(--b);padding:0 6px;border-radius:8px}
+input.ov{border:2px solid var(--b);background:#eef2fb}
+.wn{background:#fff4e5;border:1px solid #f5c26b;padding:6px 10px;border-radius:5px;margin:6px 0}
+.ok{background:#e8f6ec;border:1px solid #8fd1a1;padding:8px 12px;border-radius:5px;margin-bottom:12px}
+.bn{background:#fff4e5;border-bottom:1px solid #f5c26b;padding:8px 24px;text-align:center}.bn.e{background:#fde8e8;border-color:#f3a1a1}
+.fb{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.fb label{min-width:130px}
+.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.k{background:#fff;border:1px solid var(--l);border-top:3px solid var(--b);border-radius:8px;padding:12px}.k.r{border-top-color:var(--r)}
+.k b{font-size:26px;display:block}.k span{color:var(--m);font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+.bar{display:grid;grid-template-columns:110px 1fr 30px;align-items:center;gap:8px;margin:6px 0}.bar i{height:14px;background:var(--r);border-radius:3px;display:block}.bar b{text-align:right}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--b);color:#fff;text-align:left;padding:8px;white-space:nowrap}td{padding:7px 8px;border-bottom:1px solid var(--l);vertical-align:top}
+td input,td select{padding:6px 8px;font-size:14px;min-width:120px;border-radius:8px;background:#f8fafc}td.n{text-align:right}
+tr.dc td{color:#98a2b3;background:#fafafa}tr.tt td{font-weight:700;border-top:2px solid var(--b)}
+#set label{margin-bottom:10px}
+#wl{position:fixed;inset:0;background:#1b3a8ccc;display:flex;align-items:center;justify-content:center;z-index:30}#wl.hide{display:none}.wlg{display:block;max-height:72px;max-width:70%;margin:0 auto 16px}
+.rg{display:grid;grid-template-columns:160px 160px 1fr auto;gap:12px;align-items:end;margin-bottom:10px}.dg{margin-top:12px}.dr{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;margin-bottom:8px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.ch h2{margin:0}
+#rep .card.fs{position:fixed;inset:0;z-index:40;margin:0;border-radius:0;padding:20px 28px;background:#fff;overflow:hidden}
+#rep .card.fs .sc{overflow:auto;max-height:calc(100vh - 90px)}#rep .card.fs th{position:sticky;top:0;z-index:1}.dh{margin-bottom:8px;color:var(--b)}
+details.da{border:0;border-radius:0;background:none;margin:4px 0 0}details.da summary{padding:0;font-size:12px;font-weight:600}details.da summary::before{content:''}details.da>div{padding:0;font-size:12px}
+.pls{display:flex;gap:6px}.pl{border:1px solid var(--b);background:#fff;color:var(--b);border-radius:6px;padding:9px 16px;font-weight:600}.pl.on{background:var(--b);color:#fff}
+.fb{margin-bottom:16px}.sa{color:#1a7f4b;font-weight:600}.sd{color:var(--r);font-weight:600}.rs{display:block;color:var(--r);font-size:11px}
+.eb{border:1px solid var(--b);background:#fff;color:var(--b);border-radius:6px;padding:5px 12px;font-weight:600}.db{border:0;background:var(--r);color:#fff;border-radius:6px;padding:6px 12px;font-weight:600}td.ac{white-space:nowrap}
+details{background:#fff;border:1px solid var(--l);border-top:3px solid var(--b);border-radius:8px;margin-bottom:16px}summary{cursor:pointer;padding:12px 18px;font-weight:700;color:var(--b);font-size:16px;list-style:none;display:flex;gap:10px;align-items:center}summary::-webkit-details-marker{display:none}summary::before{content:'▸';color:var(--r)}details[open] summary::before{content:'▾'}summary em{font-style:normal;font-weight:400;color:var(--m);font-size:13px}details>div{padding:0 18px 16px}
+td textarea,.dr textarea{font:inherit;font-size:14px;color:var(--t);border:1px solid #cfd4dc;border-radius:8px;padding:6px 8px;background:#f8fafc;resize:none;overflow:hidden;display:block;width:100%}td textarea{width:240px}.dr textarea{background:#fff}td textarea:focus,.dr textarea:focus{outline:2px solid var(--b);outline-offset:-1px}
+#si{position:fixed;inset:0;background:var(--b);display:flex;align-items:center;justify-content:center;z-index:50}#si.hide,#app.hide{display:none}#si .card{width:360px;max-width:92%}#si label{margin-bottom:10px}
+</style></head><body>
+<div id="wl" class="hide"><div class="card" style="max-width:420px"><img class="wlg" src="logo.png" alt="TVS" onerror="this.remove()"><h2>Welcome to TVS Travel Hub</h2><label>Your name<input id="wn"></label><label style="margin-top:10px">Your grade<input id="wg" style="text-transform:uppercase"></label><p><button class="pb" data-wsave>Continue</button> <button class="lk" data-wskip>Skip for now</button></p></div></div>
+<div id="si" class="hide"><form class="card" id="sif"><img class="wlg" src="logo.png" alt="TVS" onerror="this.remove()"><h2>TVS Travel Hub</h2><label>Email<input id="sie" type="email" autocomplete="username" required></label><label>Password<input id="sip" type="password" autocomplete="current-password" required></label><div id="sim"></div><p><button class="pb" id="sib">Sign in</button></p></form></div>
+<div id="app"><aside id="sb"><div class="br"><span class="lg"><img src="logo.png" alt="TVS" onerror="this.parentNode.remove()"></span><h1>TVS Travel Hub</h1></div>
+<nav><button data-tab="add" class="on">Add trip</button><button data-tab="rep">Reports</button></nav>
+<nav class="bt"><button data-tab="set">Settings</button><button data-out id="out" class="hide">Sign out</button></nav></aside>
+<div id="ct"><div id="bn"></div><main><section id="add"></section><section id="rep" class="hide"></section>
+<section id="set" class="hide"><div class="card" style="max-width:480px"><h2>Settings</h2>
+<p class="m">Shared with everyone. Trips already saved keep the rate and code they were saved with.</p>
+<label>Your name (fills in new trips)<input id="me"></label><label>Your grade<input id="mg" style="text-transform:uppercase"></label>
+<label>Plan month<input type="month" id="sm"></label>
+<label>USD to INR rate<input type="number" id="srt" step="0.01"></label>
+<label>Budget code: NSE<input id="bcNSE"></label><label>Budget code: WA1<input id="bcWA1"></label><label>Budget code: WA2<input id="bcWA2"></label>
+<p><button class="pb" data-saveset>Save settings</button> <span id="sok" style="color:#1a7f4b;font-weight:600"></span></p>
+<p id="dm" class="hide"><button class="lk x" data-reset>Reset demo data</button></p></div></section></main></div></div>
+<script>
+const CF=window.TH_CONFIG||{},SUPABASE_URL=CF.url||'PASTE',SUPABASE_KEY=CF.key||'PASTE';
+const LIVE=!/PASTE/.test(SUPABASE_URL+SUPABASE_KEY);
+const SH=['NSE','WA1','WA2'],DEF={NSE:'7406',WA1:'7408',WA2:'7409'},MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=v=>Math.round(+v||0).toLocaleString('en-US');
+const D=s=>s?new Date(s+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'}):'';
+const ML=p=>p?MN[+p.slice(5,7)-1]+' '+p.slice(0,4):'';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
+const NEW={rbh_status:'Pending',div_status:'Pending',rbh_remarks:'',div_remarks:'',resubmitted:false};
+let sec={ov:false,tr:false},fsOn=false,rows=[],sets=[],view='add',f={sh:'All',yr:'',mo:''},trav='',onlyAp=false,sb,form,okMsg='';
+const dec=r=>r.rbh_status==='Declined'||r.div_status==='Declined';
+const stat=r=>dec(r)?'Declined':r.rbh_status==='Approved'&&r.div_status==='Approved'?'Approved':r.resubmitted&&r.rbh_status==='Pending'?'Resubmitted':'Pending';
+const nb=(s='')=>({country:'',start:s,end:'',agenda:'',daily:'',oop:'',maxp:'',flight:'',dag:[],ov:{}});
+const blank=()=>({sheet:'NSE',name:ls.get('th_me')||'',grade:ls.get('th_gr')||'',editId:null,blocks:[nb()]});
+const getSet=(pm,sh)=>{const s=sets.filter(x=>x.sheet===sh&&x.plan_month<=(pm||'0000')).sort((a,b)=>b.plan_month<a.plan_month?-1:1)[0];return s?{bc:s.budget_code,rt:+s.usd_to_inr}:{bc:DEF[sh],rt:90}};
+function calc(b,sh){const pm=b.ov.pm??(b.end||'').slice(0,7),s=getSet(pm,sh),bc=b.ov.bc??s.bc,rt=+(b.ov.rt??s.rt);
+const d=b.start&&b.end?Math.round((new Date(b.end)-new Date(b.start))/864e5)+1:0,days=+(b.ov.days??d),al=+(b.ov.allow??(+b.daily||0)*days),fi=+(b.ov.finr??(+b.flight||0)*rt),ou=+(b.ov.ousd??al+Math.min(+b.oop||0,+b.maxp||0)+(+b.flight||0)),oi=+(b.ov.oinr??ou*rt);return{pm,bc,rt,days,al,fi,ou,oi}}
+const dayCount=b=>b.start&&b.end&&b.end>=b.start?Math.round((new Date(b.end)-new Date(b.start))/864e5)+1:0;
+const cmpD=(start,dag)=>{const out=[];dag.forEach((a,k)=>{const d=new Date(start);d.setUTCDate(d.getUTCDate()+k);const iso=d.toISOString().slice(0,10),l=out[out.length-1];if(l&&l.a===a)l.t=iso;else out.push({f:iso,t:iso,a})});return out};
+const rtxt=g=>`${D(g.f)}${g.t!==g.f?' – '+D(g.t):''}: ${g.a}`;
+const pc=r=>{const g=(r.overrides||{}).dag;return g&&g.length?cmpD(r.start_date,g).map(x=>`<div>${E(rtxt(x))}</div>`).join(''):E(r.agenda)};
+const rc=r=>calc({start:r.start_date,end:r.end_date,daily:r.daily_rate,oop:r.out_of_pocket,maxp:r.max_pocket,flight:r.flight_usd,ov:{...r.overrides,pm:r.plan_month,bc:r.budget_code,rt:r.usd_to_inr}},r.sheet);
+const persist=()=>{ls.set('th_rows',JSON.stringify(rows));ls.set('th_sets',JSON.stringify(sets))};
+function seed(){const m=[['NSE','Meera Nair','C1','Uganda','2026-11-10','2026-11-13','New distributor launch',340,195,1200,'Approved','Approved'],['NSE','Joel Mwangi','B3','Uganda','2026-11-11','2026-11-12','Training',100,90,500,'Approved','Pending'],['WA1','Ayo Bello','C1','Nigeria','2026-10-20','2026-10-26','Dealer meetings',300,120,800,'Approved','Approved'],['WA1','Chidi Obi','B3','Nigeria','2026-10-22','2026-10-24','Market visit',280,80,650,'Pending','Pending'],['WA2','Asha Rao','C1','Tanzania','2026-12-02','2026-12-05','Service audit',320,130,700,'Declined','Pending']];
+rows=m.map(x=>({...NEW,id:uid(),sheet:x[0],traveller_name:x[1],grade:x[2],country:x[3],start_date:x[4],end_date:x[5],agenda:x[6],daily_rate:x[7],out_of_pocket:x[8],max_pocket:550,flight_usd:x[9],overrides:{},plan_month:x[5].slice(0,7),budget_code:DEF[x[0]],usd_to_inr:90,rbh_status:x[10],div_status:x[11]}));sets=[]}
+async function load(){if(LIVE){const a=await sb.from('trips').select('*').order('start_date'),b=await sb.from('settings').select('*');if(a.error||b.error){$('#bn').innerHTML=`<div class="bn e">Could not reach the database: ${E((a.error||b.error).message)}</div>`;return}rows=a.data;sets=b.data;$('#bn').innerHTML=''}
+else{rows=null;try{rows=JSON.parse(ls.get('th_rows'))}catch(e){}try{sets=JSON.parse(ls.get('th_sets'))||[]}catch(e){sets=[]}if(!rows){seed();persist()}}
+if(view==='rep'){if(typing())late=true;else renderRep()}refresh()}
+async function ins(rs){if(LIVE){const{error}=await sb.from('trips').insert(rs);if(error)return alert('Not saved: '+error.message)}else{rows.push(...rs.map(r=>({...NEW,...r,id:uid()})));persist()}await load();return true}
+async function upd(id,p){p.updated_at=new Date().toISOString();if(LIVE){const{error}=await sb.from('trips').update(p).eq('id',id);if(error)return alert('Not saved: '+error.message)}else{Object.assign(rows.find(r=>r.id===id),p);persist()}await load();return true}
+async function del(id){if(LIVE){const{error}=await sb.from('trips').delete().eq('id',id);if(error)return alert('Not deleted: '+error.message)}else{rows=rows.filter(r=>r.id!==id);persist()}await load()}
+async function putSets(a){if(LIVE){const{error}=await sb.from('settings').upsert(a,{onConflict:'plan_month,sheet'});if(error)return alert('Not saved: '+error.message)}else{a.forEach(x=>{sets=sets.filter(s=>!(s.plan_month===x.plan_month&&s.sheet===x.sheet));sets.push(x)});persist()}await load()}
+/* ---------- form ---------- */
+const fld=(i,k,l,t='text',x='')=>`<label>${l}<input type="${t}" data-i="${i}" data-k="${k}" ${x}></label>`;
+const au=(i,k,l,t='number')=>`<label>${l}<span class="tag" title="Filled in automatically. Type over it to change it; clear it to go back to automatic.">auto</span><input type="${t}" step="any" data-i="${i}" data-a="${k}"></label>`;
+const blk=(i)=>`<div class="blk"><div class="bh"><b>Country ${i+1}</b>${form.blocks.length>1?`<button class="lk x" data-rm="${i}">Remove</button>`:''}</div><div class="g">${fld(i,'country','Country')}${fld(i,'start','Start date','date')}${fld(i,'end','End date','date')}${au(i,'days','Days')}${au(i,'pm','Plan month and year','month')}${au(i,'bc','Budget code','text')}${fld(i,'daily','Daily allowance rate (USD per day)','number')}${au(i,'allow','Total daily allowance (USD)')}${fld(i,'oop','Out-of-pocket cost (USD)','number')}${fld(i,'maxp','Maximum out-of-pocket (USD)','number')}${fld(i,'flight','Flight estimate (USD)','number')}${au(i,'rt','USD to INR rate')}${au(i,'finr','Flight estimate (INR)')}${au(i,'ousd','Overall travel estimate (USD)')}${au(i,'oinr','Overall travel estimate (INR)')}</div><div class="dg" data-dg="${i}"></div></div>`;
+function renderForm(){const ed=form.editId;$('#add').innerHTML=`<div class="card"><h2>${ed?'Edit trip row':'Add a trip'}</h2>${okMsg?`<div class="ok">${okMsg}</div>`:''}<div class="g3"><label>Sheet<select id="fs">${SH.map(s=>`<option>${s}</option>`).join('')}</select></label><label>Traveller name<input id="fn" list="nm"></label><label>Grade<input id="fg" list="gr" style="text-transform:uppercase"></label></div>
+<datalist id="nm">${[...new Set(rows.map(r=>r.traveller_name))].map(n=>`<option>${E(n)}</option>`).join('')}</datalist><datalist id="gr"><option>A3<option>B3<option>C1<option>D4</datalist>
+
+<div id="blocks">${form.blocks.map((b,i)=>blk(i)).join('')}</div><div id="warn"></div>
+<p>${ed?'':'<button class="ob" data-add>+ Add another country</button> '}</p>
+<p><button class="pb" data-save>${ed?'Save changes':'Add trip'}</button> ${ed?'<button class="ob" data-cancel>Cancel</button>':''}</p>
+</div>`;okMsg='';
+$('#fs').value=form.sheet;$('#fn').value=form.name;$('#fg').value=form.grade;
+$$('#blocks [data-k]').forEach(el=>el.value=form.blocks[el.dataset.i][el.dataset.k]);refresh()}
+const AM={days:'days',pm:'pm',bc:'bc',rt:'rt',allow:'al',finr:'fi',ousd:'ou',oinr:'oi'};
+function refresh(){if(!$('#blocks'))return;form.blocks.forEach((b,i)=>{const c=calc(b,form.sheet);for(const k in AM){const el=$(`[data-i="${i}"][data-a="${k}"]`);if(!el)continue;el.classList.toggle('ov',k in b.ov);if(el===document.activeElement)continue;const v=c[AM[k]];el.value=typeof v==='number'?Math.round(v*100)/100:v}dayBox(i,b)});warns()}
+function dayBox(i,b){const el=$(`[data-dg="${i}"]`),n=dayCount(b);if(!el)return;const sig=n+'|'+b.start;if(el.dataset.sig===sig)return;el.dataset.sig=sig;if(!n){el.innerHTML='';return}
+const dt=k=>{const x=new Date(b.start);x.setUTCDate(x.getUTCDate()+k);return D(x.toISOString().slice(0,10))};
+el.innerHTML=`<div class="dh"><b>Agenda</b></div>${Array.from({length:n},(_,k)=>`<div class="dr"><span>Day ${k+1} (${dt(k)})</span><textarea rows="1" data-i="${i}" data-dt="${k}" aria-label="Agenda for day ${k+1}"${k?'':' placeholder="e.g. transit"'}>${E(b.dag[k])}</textarea></div>`).join('')}`;growAll(`[data-dg="${i}"]`)}
+function warns(){const w=[],bl=form.blocks;bl.forEach((b,i)=>{if(b.start&&b.end&&b.end<b.start)w.push(`Country ${i+1}: the end date is before the start date.`);
+for(let j=i+1;j<bl.length;j++){const c=bl[j];if(b.start&&b.end&&c.start&&c.end&&b.start<=c.end&&c.start<=b.end)w.push(`Country ${i+1} and Country ${j+1} overlap in dates.`)}});
+$('#warn').innerHTML=w.map(x=>`<div class="wn">⚠ ${E(x)}</div>`).join('')}
+let busy=false;
+async function save(){if(busy)return;busy=true;try{await save1()}catch(e){alert('Not saved: '+(e.message||e))}finally{busy=false}}
+async function save1(){const bl=form.blocks,nm=form.name.trim();if(!nm)return alert('Enter the traveller name.');
+for(const [i,b] of bl.entries()){if(!b.country.trim()||!b.start||!b.end)return alert(`Country ${i+1}: fill in the country and both dates.`);if(b.end<b.start)return alert(`Country ${i+1}: the end date is before the start date.`);const n=dayCount(b);for(let k=0;k<n;k++){const v=(b.dag[k]||'').trim();if(!v)return alert(`Country ${i+1}: fill in the agenda for Day ${k+1}.`)}}
+const rs=bl.map(b=>{const c=calc(b,form.sheet),o={};for(const k of['days','allow','finr','ousd','oinr'])if(k in b.ov)o[k]=+b.ov[k];o.dag=b.dag.slice(0,dayCount(b)).map(x=>x.trim());return{sheet:form.sheet,traveller_name:nm,grade:form.grade.trim().toUpperCase(),country:b.country.trim(),start_date:b.start,end_date:b.end,agenda:cmpD(b.start,o.dag).map(rtxt).join('; '),daily_rate:+b.daily||0,out_of_pocket:+b.oop||0,max_pocket:+b.maxp||0,flight_usd:+b.flight||0,overrides:o,plan_month:c.pm,budget_code:c.bc,usd_to_inr:c.rt}});
+if(form.editId){const old=rows.find(r=>r.id===form.editId),p=rs[0];if(!old)return alert('This row was deleted by someone else.');if(old.rbh_status!=='Pending'||old.div_status!=='Pending'){p.rbh_status='Pending';p.div_status='Pending';p.resubmitted=true}if(!await upd(form.editId,p))return;okMsg='Changes saved.'}
+else{if(!await ins(rs))return;okMsg=`Saved ${rs.length} row${rs.length>1?'s':''}. See them on the Report page.`}
+form=blank();renderForm()}
+function edit(id){const r=rows.find(x=>x.id===id),b={...nb(r.start_date),country:r.country,end:r.end_date,agenda:r.agenda,daily:String(r.daily_rate),oop:String(r.out_of_pocket),maxp:String(r.max_pocket??''),flight:String(r.flight_usd),dag:[...((r.overrides||{}).dag||[])],ov:(({dag,rng,...o})=>o)(r.overrides||{})};
+const c=calc(b,r.sheet);if(r.plan_month!==c.pm)b.ov.pm=r.plan_month;if(r.budget_code!==c.bc)b.ov.bc=r.budget_code;if(+r.usd_to_inr!==c.rt)b.ov.rt=String(r.usd_to_inr);
+form={sheet:r.sheet,name:r.traveller_name,grade:r.grade||'',editId:id,blocks:[b]};go('add');renderForm();scrollTo(0,0)}
+/* ---------- report ---------- */
+const filtered=()=>rows.filter(r=>(f.sh==='All'||r.sheet===f.sh)&&(!f.yr||r.plan_month.slice(0,4)===f.yr)&&(!f.mo||r.plan_month.slice(5,7)===f.mo));
+const grp=(a,k)=>{const m={};a.forEach(r=>{const x=k(r);m[x]=(m[x]||0)+1});return Object.entries(m)};
+const bars=(l,lab=x=>x)=>{const m=Math.max(1,...l.map(x=>x[1]));return l.length?l.map(([k,v])=>`<div class="bar"><span>${E(lab(k))}</span><i style="width:${v/m*100}%"></i><b>${v}</b></div>`).join(''):'<p class="m">No trips in this period.</p>'};
+const opts=(a,v)=>a.map(([x,y])=>`<option value="${E(x)}"${x===v?' selected':''}>${E(y)}</option>`).join('');
+const dsel=(r,l)=>{const v=r[l+'_status'],d=l==='div'&&r.rbh_status!=='Approved';return`<select class="${v==='Approved'?'sa':v==='Declined'?'sd':''}" data-dec="${l}" data-id="${r.id}"${d?' disabled':''}>${['Pending','Approved','Declined'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`};
+const rem=(r,l,p)=>`<textarea rows="1" data-rem="${l}" data-id="${r.id}" placeholder="${p}">${E(r[l+'_remarks'])}</textarea>`;
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'},growAll=q=>$$(q+' textarea').forEach(grow);
+const typing=()=>{const a=document.activeElement;return!!a&&(a.dataset.rem!=null||a.dataset.note!=null)};let late=false;
+const byD=(a,b)=>a.start_date<b.start_date?-1:a.start_date>b.start_date?1:0;
+function renderRep(){const yrs=[...new Set([...rows.map(r=>r.plan_month.slice(0,4)),String(new Date().getFullYear())])].sort();
+const fr=filtered().sort(byD),ac=fr.filter(r=>!dec(r)),K=(n,l,c)=>`<div class="k ${c||''}"><b>${n}</b><span>${l}</span></div>`;
+const days=a=>a.reduce((s,r)=>s+rc(r).days,0);
+const ov=[];ac.forEach((a,i)=>ac.slice(i+1).forEach(b=>{if(a.country.toLowerCase()===b.country.toLowerCase()&&a.traveller_name!==b.traveller_name&&a.start_date<=b.end_date&&b.start_date<=a.end_date){const s=a.start_date>b.start_date?a.start_date:b.start_date,e=a.end_date<b.end_date?a.end_date:b.end_date;ov.push({a,b,s,e})}}));
+const ot=new Set(ov.flatMap(o=>[o.a.id,o.b.id])),op=new Set(ov.flatMap(o=>[o.a.traveller_name,o.b.traveller_name]));
+const names=[...new Set(rows.map(r=>r.traveller_name))].sort(),tr=trav?rows.filter(r=>r.traveller_name===trav).sort(byD):[],ta=tr.filter(r=>!dec(r));
+const sm=ac.reduce((o,r)=>{const c=rc(r);o.al+=c.al;o.oo+=+r.out_of_pocket;o.fl+=+r.flight_usd;o.ou+=c.ou;o.oi+=c.oi;return o},{al:0,oo:0,fl:0,ou:0,oi:0});
+const pill=(v,l)=>`<button class="pl${f.sh===v?' on':''}" data-pill="${v}">${l}</button>`;
+$('#rep').innerHTML=`<div class="fb"><div class="pls">${pill('NSE','NSE')}${pill('WA1','WA1')}${pill('WA2','WA2')}${pill('All','All sheets')}</div>
+<label>Year<select id="fyr">${opts([['','All years'],...yrs.map(y=>[y,y])],f.yr)}</select></label>
+<label>Month<select id="fmo">${opts([['','All months'],...MN.map((m,i)=>[String(i+1).padStart(2,'0'),m])],f.mo)}</select></label>
+</div>
+<div class="ks">${K(ac.length,'Trips')}${K(new Set(ac.map(r=>r.traveller_name)).size,'Travellers')}${K(new Set(ac.map(r=>r.country.toLowerCase())).size,'Countries')}${K(days(ac),'Days travelled')}</div>
+<div class="two"><div class="card"><h2>Trips by month</h2>${bars(grp(ac,r=>r.plan_month).sort(),ML)}</div><div class="card"><h2>Trips by country</h2>${bars(grp(ac,r=>r.country).sort((a,b)=>b[1]-a[1]))}</div></div>
+<details data-sec="ov"${sec.ov?' open':''}><summary>Travellers in the same country at the same time <em>${ot.size} trips, ${op.size} travellers</em></summary><div>${ov.length?`<div class="sc"><table><tr><th>Country</th><th>From</th><th>To</th><th>Days</th><th>Travellers</th></tr>${ov.map(o=>`<tr><td>${E(o.a.country)}</td><td>${D(o.s)}</td><td>${D(o.e)}</td><td>${Math.round((new Date(o.e)-new Date(o.s))/864e5)+1}</td><td>${E(o.a.traveller_name)}, ${E(o.b.traveller_name)}</td></tr>`).join('')}</table></div>`:'<p class="m">No overlaps.</p>'}</div></details>
+<details data-sec="tr"${sec.tr?' open':''}><summary>One traveller's trips${trav?` <em>${E(trav)}</em>`:''}</summary><div><label style="max-width:300px">Traveller<select id="ftr">${opts([['','Choose a traveller'],...names.map(n=>[n,n])],trav)}</select></label>
+${trav?`<div class="ks" style="margin-top:12px">${K(ta.length,'Trips')}${K(new Set(ta.map(r=>r.country.toLowerCase())).size,'Countries')}${K(days(ta),'Days travelled')}</div><div class="sc"><table><tr><th>Month</th><th>Country</th><th>From</th><th>To</th><th>Days</th><th>Agenda</th><th>Sheet</th><th>Status</th></tr>${tr.map(r=>`<tr class="${dec(r)?'dc':''}"><td>${ML(r.plan_month)}</td><td>${E(r.country)}</td><td>${D(r.start_date)}</td><td>${D(r.end_date)}</td><td class="n">${rc(r).days}</td><td>${E(r.agenda)}</td><td>${E(r.sheet)}</td><td>${stat(r)}</td></tr>`).join('')}</table></div>`:''}</div></details>
+<div class="card${fsOn?' fs':''}"><div class="ch"><h2>All rows</h2><div class="pls">${['NSE','WA1','WA2'].map(v=>`<button class="pl${f.sh===v?' on':''}" data-pill2="${v}">${v}</button>`).join('')}</div><span style="flex:1"></span><label style="flex-direction:row;align-items:center;gap:6px;min-width:0;color:var(--t)"><input type="checkbox" id="fap" style="width:auto"${onlyAp?' checked':''}>Fully approved rows only</label><button class="rb" data-export>Export to Excel (all 3 sheets)</button><button class="ob" data-fs>${fsOn?'Exit full screen':'Full screen'}</button></div><div class="sc"><table><tr><th>Sheet</th><th>Traveller</th><th>Country</th><th>Dates</th><th>Days</th><th>Agenda</th><th>Allowance (USD)</th><th>Out of pocket</th><th>Flight (USD)</th><th>Overall (USD)</th><th>Overall (INR)</th><th>RBH decision (level 1)</th><th>RBH remarks</th><th>Div. Head decision (level 2)</th><th>Div. Head remarks</th><th>Traveller notes</th><th></th></tr>
+${fr.map(r=>{const c=rc(r);return`<tr class="${dec(r)?'dc':''}"><td>${E(r.sheet)}</td><td>${E(r.traveller_name)}</td><td>${E(r.country)}</td><td style="white-space:nowrap">${D(r.start_date)} – ${D(r.end_date)}</td><td class="n">${c.days}</td><td style="min-width:260px">${pc(r)}</td><td class="n">${N(c.al)}</td><td class="n">${N(r.out_of_pocket)}</td><td class="n">${N(r.flight_usd)}</td><td class="n">${N(c.ou)}</td><td class="n">${N(c.oi)}</td><td>${dsel(r,'rbh')}${r.resubmitted&&r.rbh_status==='Pending'?'<small class="rs">Resubmitted</small>':''}</td><td>${rem(r,'rbh','RBH remarks')}</td><td>${dsel(r,'div')}</td><td>${rem(r,'div','Div. Head remarks')}</td><td><textarea rows="1" data-note data-id="${r.id}" placeholder="${dec(r)?'Explain the issues raised':'Traveller notes'}">${E(r.notes)}</textarea></td><td class="ac"><button class="eb" data-edit="${r.id}">Edit</button> <button class="db" data-del="${r.id}">Delete</button></td></tr>`}).join('')||'<tr><td colspan="17" class="m">No rows for these filters.</td></tr>'}
+<tr class="tt"><td colspan="4">Total (excluding declined)</td><td class="n">${days(ac)}</td><td></td><td class="n">${N(sm.al)}</td><td class="n">${N(sm.oo)}</td><td class="n">${N(sm.fl)}</td><td class="n">${N(sm.ou)}</td><td class="n">${N(sm.oi)}</td><td colspan="6"></td></tr></table></div></div>`;growAll('#rep')}
+async function annex(){if(!LIVE)return null;const{data}=await sb.from('assets').select('data').eq('name','annexure').maybeSingle();return data&&data.data}
+async function exportX(){const ANNEX=await annex();if(LIVE&&!ANNEX)alert('The Annexure picture could not be loaded, so this export will not include it.');const H=['No.','Name','Month','Budget','Start Date','End Date','No. of days','Travel Country','Travel Visit Agenda / Purpose','Grade','Daily Allowance per day (USD)','Total Daily Allowance Est. (USD)','Out of Pocket (USD)','Max. Out of Pocket (USD)','Flight Estimate (USD)','Flight Estimate (INR)','Overall Travel Est. (USD)','Overall Travel Est. (INR)','Div. Head Remarks','Remarks'],W=[5,22,9,9,11,11,8,16,60,8,13,13,10,10,10,11,12,13,32,32],wb=new ExcelJS.Workbook(),img=ANNEX&&wb.addImage({base64:ANNEX,extension:'png'}),UD=x=>new Date(x+'T00:00:00Z'),bd={top:{style:'thin'},left:{style:'thin'},bottom:{style:'thin'},right:{style:'thin'}};
+SH.forEach(sh=>{const rs=rows.filter(r=>r.sheet===sh&&!dec(r)&&(!f.yr||r.plan_month.slice(0,4)===f.yr)&&(!f.mo||r.plan_month.slice(5,7)===f.mo)&&(!onlyAp||stat(r)==='Approved')).sort(byD),ws=wb.addWorksheet(sh);ws.addRow(H);
+rs.forEach((r,i)=>{const c=rc(r);ws.addRow([i+1,r.traveller_name,UD(r.plan_month+'-01'),/^\d+$/.test(c.bc)?+c.bc:c.bc,UD(r.start_date),UD(r.end_date),c.days,r.country,r.agenda,r.grade,+r.daily_rate,c.al,+r.out_of_pocket,+r.max_pocket,+r.flight_usd,c.fi,c.ou,c.oi,r.div_remarks||'',r.rbh_remarks||''])});
+W.forEach((w,i)=>{ws.getColumn(i+1).width=w});ws.getRow(1).height=36;
+ws.eachRow((row,n)=>row.eachCell((cell,k)=>{cell.border=bd;cell.font={name:'Arial',size:10,bold:n===1};cell.alignment={vertical:'middle',horizontal:n===1?'center':undefined,wrapText:true};
+if(n===1)cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFF00'}};else if(k===3)cell.numFmt='mmm-yy';else if(k===5||k===6)cell.numFmt='d-mmm-yy';else if(k>=11&&k<=18)cell.numFmt='#,##0'}));
+if(ANNEX)ws.addImage(img,{tl:{col:0,row:rs.length+2},ext:{width:564,height:344}})});
+const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='TVS_Travel_Plan_'+(f.yr||'all')+(f.mo?'-'+f.mo:'')+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+/* ---------- settings, navigation, events ---------- */
+function fillSet(){const m=$('#sm').value;SH.forEach(s=>$('#bc'+s).value=getSet(m,s).bc);$('#srt').value=getSet(m,'NSE').rt}
+function openSet(){$('#me').value=ls.get('th_me')||'';$('#mg').value=ls.get('th_gr')||'';if(!$('#sm').value)$('#sm').value=new Date().toISOString().slice(0,7);fillSet();$('#dm').classList.toggle('hide',LIVE)}
+function go(t){view=t;$('#add').classList.toggle('hide',t!=='add');$('#rep').classList.toggle('hide',t!=='rep');$('#set').classList.toggle('hide',t!=='set');$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(t==='rep')renderRep();if(t==='set')openSet()}
+async function decide(id,lv,val){await upd(id,lv==='rbh'?{rbh_status:val,resubmitted:false,...(val!=='Approved'?{div_status:'Pending'}:{})}:{div_status:val})}
+document.addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(t.tagName==='TEXTAREA')grow(t);if(t.id==='fn')form.name=t.value;else if(t.id==='fg'){const q=t.selectionStart;form.grade=t.value=t.value.toUpperCase();t.setSelectionRange(q,q)}
+else if(i!=null){const b=form.blocks[i];if(t.dataset.k)b[t.dataset.k]=t.value;else if(t.dataset.dt!=null)b.dag[+t.dataset.dt]=t.value.replace(/\n/g,' ');else if(t.dataset.a){if(t.value==='')delete b.ov[t.dataset.a];else b.ov[t.dataset.a]=t.value}}else return;refresh()});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id==='fs'){form.sheet=t.value;refresh()}else if(d.dec)decide(d.id,d.dec,t.value);else if(d.rem||d.note!=null){const k=d.rem?d.rem+'_remarks':'notes',o=rows.find(r=>r.id===d.id);if(o)o[k]=t.value;upd(d.id,{[k]:t.value})}
+else if(t.id==='fsh'){f.sh=t.value;renderRep()}else if(t.id==='fyr'){f.yr=t.value;renderRep()}else if(t.id==='fmo'){f.mo=t.value;renderRep()}else if(t.id==='ftr'){trav=t.value;renderRep()}else if(t.id==='fap')onlyAp=t.checked;else if(t.id==='sm')fillSet()});
+document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.a)refresh();if(late)setTimeout(()=>{if(late&&!typing()){late=false;if(view==='rep')renderRep()}},400)});
+addEventListener('resize',()=>{growAll('#rep');growAll('#add')});
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.out!=null)sb.auth.signOut({scope:'local'});else if(d.tab)go(d.tab);else if(d.fs!=null)setFs(!fsOn);else if(d.pill){f.sh=d.pill;renderRep()}else if(d.pill2){f.sh=f.sh===d.pill2?'All':d.pill2;renderRep()}else if(d.rm!=null){form.blocks.splice(+d.rm,1);renderForm()}
+else if(d.add!=null){const p=form.blocks[form.blocks.length-1];let s='';if(p.end){const x=new Date(p.end);x.setUTCDate(x.getUTCDate()+1);s=x.toISOString().slice(0,10)}form.blocks.push(nb(s));renderForm()}
+else if(d.save!=null)save();else if(d.cancel!=null){form=blank();renderForm()}else if(d.edit)edit(d.edit);
+else if(d.del){if(confirm('Delete this row? This cannot be undone.'))del(d.del)}else if(d.export!=null)exportX();
+
+else if(d.wsave!=null){const n=$('#wn').value.trim();if(!n)return $('#wn').focus();ls.set('th_me',n);ls.set('th_gr',$('#wg').value.trim().toUpperCase());form.name=n;form.grade=ls.get('th_gr')||'';$('#fn').value=form.name;$('#fg').value=form.grade;$('#wl').classList.add('hide')}else if(d.wskip!=null)$('#wl').classList.add('hide');
+else if(d.saveset!=null){const n=$('#me').value.trim();if(n)ls.set('th_me',n);ls.set('th_gr',$('#mg').value.trim().toUpperCase());if(!form.editId){form.name=ls.get('th_me')||'';form.grade=ls.get('th_gr')||'';if($('#fn')){$('#fn').value=form.name;$('#fg').value=form.grade}}const m=$('#sm').value,rt=+$('#srt').value;if(!m||!rt)return alert('Choose a plan month and enter the USD to INR rate.');await putSets(SH.map(s=>({plan_month:m,sheet:s,budget_code:$('#bc'+s).value.trim()||DEF[s],usd_to_inr:rt})));const o=$('#sok');o.textContent='Settings saved.';setTimeout(()=>o.textContent='',3000)}
+else if(d.reset!=null){if(confirm('Reset the demo data?')){rows=null;seed();persist();load()}}});
+function setFs(on){fsOn=on;if(view==='rep')renderRep();document.body.style.overflow=on?'hidden':'';if(on){const e=document.documentElement;if(e.requestFullscreen)e.requestFullscreen().catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsOn)setFs(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn)setFs(false)});
+document.addEventListener('toggle',e=>{const d=e.target.dataset;if(d&&d.sec)sec[d.sec]=e.target.open},true);
+let chan=null;
+async function start(){form=blank();await load();renderForm();if(!ls.get('th_me'))$('#wl').classList.remove('hide')}
+function gate(on){$('#si').classList.toggle('hide',!on);$('#app').classList.toggle('hide',on);if(on){$('#wl').classList.add('hide');rows=[];sets=[];form=blank();$('#add').innerHTML='';$('#rep').innerHTML='';if(chan){sb.removeChannel(chan);chan=null}}}
+async function enter(){if(chan)return;gate(false);chan=sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'trips'},load).on('postgres_changes',{event:'*',schema:'public',table:'settings'},load).subscribe();await start();go('add')}
+$('#sif').addEventListener('submit',async e=>{e.preventDefault();const b=$('#sib');b.disabled=true;$('#sim').innerHTML='';const{error}=await sb.auth.signInWithPassword({email:$('#sie').value.trim(),password:$('#sip').value});b.disabled=false;$('#sip').value='';if(error)$('#sim').innerHTML=`<div class="wn">${E(error.message)}</div>`});
+(async()=>{if(!LIVE){$('#bn').innerHTML='<div class="bn"><b>Demo mode.</b> Entries stay in this browser only. Fill in config.js to share them.</div>';return start()}
+sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);$('#out').classList.remove('hide');gate(true);
+sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>ses?enter():gate(true),0))})();
+</script></body></html>
