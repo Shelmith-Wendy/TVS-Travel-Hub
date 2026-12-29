@@ -56,13 +56,15 @@ details.da{border:0;border-radius:0;background:none;margin:4px 0 0}details.da su
 details{background:#fff;border:1px solid var(--l);border-top:3px solid var(--b);border-radius:8px;margin-bottom:16px}summary{cursor:pointer;padding:12px 18px;font-weight:700;color:var(--b);font-size:16px;list-style:none;display:flex;gap:10px;align-items:center}summary::-webkit-details-marker{display:none}summary::before{content:'▸';color:var(--r)}details[open] summary::before{content:'▾'}summary em{font-style:normal;font-weight:400;color:var(--m);font-size:13px}details>div{padding:0 18px 16px}
 td textarea,.dr textarea{font:inherit;font-size:14px;color:var(--t);border:1px solid #cfd4dc;border-radius:8px;padding:6px 8px;background:#f8fafc;resize:none;overflow:hidden;display:block;width:100%}td textarea{width:240px}.dr textarea{background:#fff}td textarea:focus,.dr textarea:focus{outline:2px solid var(--b);outline-offset:-1px}
 #si{position:fixed;inset:0;background:var(--b);display:flex;align-items:center;justify-content:center;z-index:50}#si.hide,#app.hide{display:none}#si .card{width:360px;max-width:92%}#si label{margin-bottom:10px}
+#up table input{width:auto;min-width:0}.ck{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--t)}.ck input{width:auto}td textarea[readonly]{background:none;border-color:transparent}
 </style></head><body>
 <div id="wl" class="hide"><div class="card" style="max-width:420px"><img class="wlg" src="logo.png" alt="TVS" onerror="this.remove()"><h2>Welcome to TVS Travel Hub</h2><label>Your name<input id="wn"></label><label style="margin-top:10px">Your grade<input id="wg" style="text-transform:uppercase"></label><p><button class="pb" data-wsave>Continue</button> <button class="lk" data-wskip>Skip for now</button></p></div></div>
-<div id="si" class="hide"><form class="card" id="sif"><img class="wlg" src="logo.png" alt="TVS" onerror="this.remove()"><h2>TVS Travel Hub</h2><label>Email<input id="sie" type="email" autocomplete="username" required></label><label>Password<input id="sip" type="password" autocomplete="current-password" required></label><div id="sim"></div><p><button class="pb" id="sib">Sign in</button></p></form></div>
+<div id="si" class="hide"><form class="card" id="sif"><img class="wlg" src="logo.png" alt="TVS" onerror="this.remove()"><h2>TVS Travel Hub</h2><label>Email<input id="sie" type="email" autocomplete="username" required></label><label>Password<input id="sip" type="password" autocomplete="current-password" required></label><div id="sim"></div><p><button class="pb" id="sib">Sign in</button></p></form><form class="card hide" id="pwf"><h2>Choose a new password</h2><label>New password (at least 8 characters)<input id="pw1" type="password" autocomplete="new-password" minlength="8" required></label><label>Type it again<input id="pw2" type="password" autocomplete="new-password" required></label><div id="pwm"></div><p><button class="pb" id="pwb">Save password</button> <button type="button" class="lk" data-out>Sign out</button></p></form></div>
 <div id="app"><aside id="sb"><div class="br"><span class="lg"><img src="logo.png" alt="TVS" onerror="this.parentNode.remove()"></span><h1>TVS Travel Hub</h1></div>
 <nav><button data-tab="add" class="on">Add trip</button><button data-tab="rep">Reports</button></nav>
-<nav class="bt"><button data-tab="set">Settings</button><button data-out id="out" class="hide">Sign out</button></nav></aside>
+<nav class="bt"><button data-tab="usr" id="ut" class="hide">Users</button><button data-tab="set">Settings</button><button data-out id="out" class="hide">Sign out</button></nav></aside>
 <div id="ct"><div id="bn"></div><main><section id="add"></section><section id="rep" class="hide"></section>
+<section id="usr" class="hide"><div class="card" id="up"></div></section>
 <section id="set" class="hide"><div class="card" style="max-width:480px"><h2>Settings</h2>
 <p class="m">Shared with everyone. Trips already saved keep the rate and code they were saved with.</p>
 <label>Your name (fills in new trips)<input id="me"></label><label>Your grade<input id="mg" style="text-transform:uppercase"></label>
@@ -99,7 +101,7 @@ const rc=r=>calc({start:r.start_date,end:r.end_date,daily:r.daily_rate,oop:r.out
 const persist=()=>{ls.set('th_rows',JSON.stringify(rows));ls.set('th_sets',JSON.stringify(sets))};
 function seed(){const m=[['NSE','Meera Nair','C1','Uganda','2026-11-10','2026-11-13','New distributor launch',340,195,1200,'Approved','Approved'],['NSE','Joel Mwangi','B3','Uganda','2026-11-11','2026-11-12','Training',100,90,500,'Approved','Pending'],['WA1','Ayo Bello','C1','Nigeria','2026-10-20','2026-10-26','Dealer meetings',300,120,800,'Approved','Approved'],['WA1','Chidi Obi','B3','Nigeria','2026-10-22','2026-10-24','Market visit',280,80,650,'Pending','Pending'],['WA2','Asha Rao','C1','Tanzania','2026-12-02','2026-12-05','Service audit',320,130,700,'Declined','Pending']];
 rows=m.map(x=>({...NEW,id:uid(),sheet:x[0],traveller_name:x[1],grade:x[2],country:x[3],start_date:x[4],end_date:x[5],agenda:x[6],daily_rate:x[7],out_of_pocket:x[8],max_pocket:550,flight_usd:x[9],overrides:{},plan_month:x[5].slice(0,7),budget_code:DEF[x[0]],usd_to_inr:90,rbh_status:x[10],div_status:x[11]}));sets=[]}
-async function load(){if(LIVE){const a=await sb.from('trips').select('*').order('start_date'),b=await sb.from('settings').select('*');if(a.error||b.error){$('#bn').innerHTML=`<div class="bn e">Could not reach the database: ${E((a.error||b.error).message)}</div>`;return}rows=a.data;sets=b.data;$('#bn').innerHTML=''}
+async function load(){if(LIVE){const a=await sb.from('trips').select('*').order('start_date'),b=await sb.from('settings').select('*');if(!await who())return;if(a.error||b.error){$('#bn').innerHTML=`<div class="bn e">Could not reach the database: ${E((a.error||b.error).message)}</div>`;return}rows=a.data;sets=b.data;$('#bn').innerHTML=''}
 else{rows=null;try{rows=JSON.parse(ls.get('th_rows'))}catch(e){}try{sets=JSON.parse(ls.get('th_sets'))||[]}catch(e){sets=[]}if(!rows){seed();persist()}}
 if(view==='rep'){if(typing())late=true;else renderRep()}refresh()}
 async function ins(rs){if(LIVE){const{error}=await sb.from('trips').insert(rs);if(error)return alert('Not saved: '+error.message)}else{rows.push(...rs.map(r=>({...NEW,...r,id:uid()})));persist()}await load();return true}
@@ -143,8 +145,9 @@ const filtered=()=>rows.filter(r=>(f.sh==='All'||r.sheet===f.sh)&&(!f.yr||r.plan
 const grp=(a,k)=>{const m={};a.forEach(r=>{const x=k(r);m[x]=(m[x]||0)+1});return Object.entries(m)};
 const bars=(l,lab=x=>x)=>{const m=Math.max(1,...l.map(x=>x[1]));return l.length?l.map(([k,v])=>`<div class="bar"><span>${E(lab(k))}</span><i style="width:${v/m*100}%"></i><b>${v}</b></div>`).join(''):'<p class="m">No trips in this period.</p>'};
 const opts=(a,v)=>a.map(([x,y])=>`<option value="${E(x)}"${x===v?' selected':''}>${E(y)}</option>`).join('');
-const dsel=(r,l)=>{const v=r[l+'_status'],d=l==='div'&&r.rbh_status!=='Approved';return`<select class="${v==='Approved'?'sa':v==='Declined'?'sd':''}" data-dec="${l}" data-id="${r.id}"${d?' disabled':''}>${['Pending','Approved','Declined'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`};
-const rem=(r,l,p)=>`<textarea rows="1" data-rem="${l}" data-id="${r.id}" placeholder="${p}">${E(r[l+'_remarks'])}</textarea>`;
+const dsel=(r,l)=>{const v=r[l+'_status'],d=!can(l)||l==='div'&&r.rbh_status!=='Approved';return`<select class="${v==='Approved'?'sa':v==='Declined'?'sd':''}" data-dec="${l}" data-id="${r.id}"${d?' disabled':''}>${['Pending','Approved','Declined'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`};
+let me=null;const can=l=>!LIVE||!!me&&me['can_'+l];
+const rem=(r,l,p)=>`<textarea rows="1" data-rem="${l}" data-id="${r.id}" placeholder="${can(l)?p:''}"${can(l)?'':' readonly'}>${E(r[l+'_remarks'])}</textarea>`;
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'},growAll=q=>$$(q+' textarea').forEach(grow);
 const typing=()=>{const a=document.activeElement;return!!a&&(a.dataset.rem!=null||a.dataset.note!=null)};let late=false;
 const byD=(a,b)=>a.start_date<b.start_date?-1:a.start_date>b.start_date?1:0;
@@ -180,7 +183,7 @@ const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');a.href=URL.c
 /* ---------- settings, navigation, events ---------- */
 function fillSet(){const m=$('#sm').value;SH.forEach(s=>$('#bc'+s).value=getSet(m,s).bc);$('#srt').value=getSet(m,'NSE').rt}
 function openSet(){$('#me').value=ls.get('th_me')||'';$('#mg').value=ls.get('th_gr')||'';if(!$('#sm').value)$('#sm').value=new Date().toISOString().slice(0,7);fillSet();$('#dm').classList.toggle('hide',LIVE)}
-function go(t){view=t;$('#add').classList.toggle('hide',t!=='add');$('#rep').classList.toggle('hide',t!=='rep');$('#set').classList.toggle('hide',t!=='set');$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(t==='rep')renderRep();if(t==='set')openSet()}
+function go(t){view=t;$('#add').classList.toggle('hide',t!=='add');$('#rep').classList.toggle('hide',t!=='rep');$('#set').classList.toggle('hide',t!=='set');$('#usr').classList.toggle('hide',t!=='usr');if(t==='usr')openUsers();$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(t==='rep')renderRep();if(t==='set')openSet()}
 async function decide(id,lv,val){await upd(id,lv==='rbh'?{rbh_status:val,resubmitted:false,...(val!=='Approved'?{div_status:'Pending'}:{})}:{div_status:val})}
 document.addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(t.tagName==='TEXTAREA')grow(t);if(t.id==='fn')form.name=t.value;else if(t.id==='fg'){const q=t.selectionStart;form.grade=t.value=t.value.toUpperCase();t.setSelectionRange(q,q)}
 else if(i!=null){const b=form.blocks[i];if(t.dataset.k)b[t.dataset.k]=t.value;else if(t.dataset.dt!=null)b.dag[+t.dataset.dt]=t.value.replace(/\n/g,' ');else if(t.dataset.a){if(t.value==='')delete b.ov[t.dataset.a];else b.ov[t.dataset.a]=t.value}}else return;refresh()});
@@ -202,11 +205,33 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn)setFs(false)});
 document.addEventListener('toggle',e=>{const d=e.target.dataset;if(d&&d.sec)sec[d.sec]=e.target.open},true);
 let chan=null;
-async function start(){form=blank();await load();renderForm();if(!ls.get('th_me'))$('#wl').classList.remove('hide')}
-function gate(on){$('#si').classList.toggle('hide',!on);$('#app').classList.toggle('hide',on);if(on){$('#wl').classList.add('hide');rows=[];sets=[];form=blank();$('#add').innerHTML='';$('#rep').innerHTML='';if(chan){sb.removeChannel(chan);chan=null}}}
-async function enter(){if(chan)return;gate(false);chan=sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'trips'},load).on('postgres_changes',{event:'*',schema:'public',table:'settings'},load).subscribe();await start();go('add')}
-$('#sif').addEventListener('submit',async e=>{e.preventDefault();const b=$('#sib');b.disabled=true;$('#sim').innerHTML='';const{error}=await sb.auth.signInWithPassword({email:$('#sie').value.trim(),password:$('#sip').value});b.disabled=false;$('#sip').value='';if(error)$('#sim').innerHTML=`<div class="wn">${E(error.message)}</div>`});
-(async()=>{if(!LIVE){$('#bn').innerHTML='<div class="bn"><b>Demo mode.</b> Entries stay in this browser only. Fill in config.js to share them.</div>';return start()}
+const wn=x=>`<div class="wn">${E(x)}</div>`;
+async function start(){form=blank();await load();if(!chan)return;renderForm();if(!ls.get('th_me'))$('#wl').classList.remove('hide')}
+function gate(on,pw){$('#si').classList.toggle('hide',!on);$('#sif').classList.toggle('hide',!!pw);$('#pwf').classList.toggle('hide',!pw);$('#app').classList.toggle('hide',on);if(on){$('#wl').classList.add('hide');rows=[];sets=[];form=blank();$('#add').innerHTML='';$('#rep').innerHTML='';$('#up').innerHTML='';if(chan){sb.removeChannel(chan);chan=null}}}
+/* reads the signed-in person's access; false when they may not use the app */
+async function who(){const{data:{session}}=await sb.auth.getSession();if(!session){me=null;gate(true);return false}
+const{data,error}=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
+if(error){$('#sim').innerHTML=wn('Could not check your access: '+error.message);if(!chan)gate(true);return false}
+if(!data){me=null;await sb.auth.signOut({scope:'local'});gate(true);$('#sim').innerHTML=wn('This account has no access. Ask the admin to add you.');return false}
+me=data;$('#ut').classList.toggle('hide',!me.is_admin);if(me.must_change){gate(true,true);return false}return true}
+let entering=false;
+async function enter(){if(chan||entering)return;entering=true;try{if(!await who())return;$('#sim').innerHTML='';gate(false);chan=sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'trips'},load).on('postgres_changes',{event:'*',schema:'public',table:'settings'},load).subscribe();await start();if(chan)go('add')}finally{entering=false}}
+$('#sif').addEventListener('submit',async e=>{e.preventDefault();const b=$('#sib');b.disabled=true;$('#sim').innerHTML='';const{error}=await sb.auth.signInWithPassword({email:$('#sie').value.trim(),password:$('#sip').value});b.disabled=false;$('#sip').value='';if(error)$('#sim').innerHTML=wn(error.message)});
+$('#pwf').addEventListener('submit',async e=>{e.preventDefault();const p=$('#pw1').value,m=$('#pwm'),b=$('#pwb');if(p!==$('#pw2').value){m.innerHTML=wn('The two passwords are different.');return}
+b.disabled=true;m.innerHTML='';const email=me.email,x=await api({action:'change_password',password:p});if(x.error)m.innerHTML=wn(x.error);else{$('#pw1').value=$('#pw2').value='';const{error}=await sb.auth.signInWithPassword({email,password:p});if(error){gate(true);$('#sim').innerHTML=wn('Password saved. Sign in with it.')}else await enter()}b.disabled=false});
+/* ---------- users (admins only) ---------- */
+async function api(body){const{data,error}=await sb.functions.invoke('users',{body});if(error){let t='';try{t=(await error.context.json()).error}catch(_){}return{error:t||'The users function did not answer. Check that it is deployed in Supabase with the name users.'}}return data}
+const FL=[['can_rbh','RBH approver'],['can_div','Div. Head approver'],['is_admin','Admin']];let ubusy=false;
+async function openUsers(msg=''){const{data,error}=await sb.from('profiles').select('*').order('email');
+$('#up').innerHTML=`<h2>Users</h2><div id="um">${error?wn(error.message):msg}</div><form id="uf" class="fb"><label style="min-width:280px">Email<input type="email" id="ue" required></label>${FL.map(([k,l])=>`<label class="ck"><input type="checkbox" data-nf="${k}">${l}</label>`).join('')}<button class="pb">Add user</button></form>
+<div class="sc"><table><tr><th>Email</th>${FL.map(x=>`<th>${x[1]}</th>`).join('')}<th>Status</th><th></th></tr>${(data||[]).map(u=>{const self=u.id===me.id;return`<tr><td>${E(u.email)}</td>${FL.map(([k,l])=>`<td><input type="checkbox" aria-label="${l}: ${E(u.email)}" data-uf="${k}" data-uid="${u.id}"${u[k]?' checked':''}${self&&k==='is_admin'?' disabled':''}></td>`).join('')}<td>${u.must_change?'Must change password':'Active'}</td><td class="ac">${self?'You':`<button class="eb" data-upw="${u.id}">Send new password</button> <button class="db" data-urm="${u.id}" data-em="${E(u.email)}">Remove</button>`}</td></tr>`}).join('')}</table></div>`}
+async function uact(body,done){if(ubusy)return;ubusy=true;$('#um').innerHTML='<div class="m">Working...</div>';let x;try{x=await api({...body,app_url:location.origin+location.pathname})}finally{ubusy=false}
+await openUsers(x.error?wn(x.error):x.password?`<div class="wn">${E(done)} The email was not sent (${E(x.mail_error)}). Give them this temporary password yourself: <b>${E(x.password)}</b></div>`:`<div class="ok">${E(done)}${x.mailed?' The temporary password was emailed to them.':''}</div>`);if(!x.error&&body.id===me.id)await who()}
+document.addEventListener('submit',e=>{if(e.target.id!=='uf')return;e.preventDefault();const o={action:'add',email:$('#ue').value.trim()};$$('[data-nf]').forEach(c=>o[c.dataset.nf]=c.checked);uact(o,o.email+' was added.')});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.uf)uact({action:'update',id:d.uid,[d.uf]:e.target.checked},'Access updated.')});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;if(d.upw)uact({action:'reset',id:d.upw},'A new password was set.');else if(d.urm&&confirm('Remove '+d.em+'? They lose access immediately. Their trips stay.'))uact({action:'remove',id:d.urm},d.em+' was removed.')});
+(async()=>{if(!LIVE){$('#bn').innerHTML='<div class="bn"><b>Demo mode.</b> Entries stay in this browser only. Fill in config.js to share them.</div>';return demo()}
 sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);$('#out').classList.remove('hide');gate(true);
-sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>ses?enter():gate(true),0))})();
+sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>{if(ses)enter();else{me=null;gate(true)}},0))})();
+async function demo(){form=blank();await load();renderForm();if(!ls.get('th_me'))$('#wl').classList.remove('hide')}
 </script></body></html>
