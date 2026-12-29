@@ -147,7 +147,7 @@ const grp=(a,k)=>{const m={};a.forEach(r=>{const x=k(r);m[x]=(m[x]||0)+1});retur
 const bars=(l,lab=x=>x)=>{const m=Math.max(1,...l.map(x=>x[1]));return l.length?l.map(([k,v])=>`<div class="bar"><span>${E(lab(k))}</span><i style="width:${v/m*100}%"></i><b>${v}</b></div>`).join(''):'<p class="m">No trips in this period.</p>'};
 const opts=(a,v)=>a.map(([x,y])=>`<option value="${E(x)}"${x===v?' selected':''}>${E(y)}</option>`).join('');
 const dsel=(r,l)=>{const v=r[l+'_status'],d=!can(l)||l==='div'&&r.rbh_status!=='Approved';return`<select class="${v==='Approved'?'sa':v==='Declined'?'sd':''}" data-dec="${l}" data-id="${r.id}"${d?' disabled':''}>${['Pending','Approved','Declined'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`};
-let me=null;const can=l=>true,TB='<div class="bn"><b>Test version.</b> These are real trips. Please add your own test trips and leave the others as they are.</div>';
+let me=null;const can=l=>true,TB='';
 const rem=(r,l,p)=>`<textarea rows="1" data-rem="${l}" data-id="${r.id}" placeholder="${can(l)?p:''}"${can(l)?'':' readonly'}>${E(r[l+'_remarks'])}</textarea>`;
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'},growAll=q=>$$(q+' textarea').forEach(grow);
 const typing=()=>{const a=document.activeElement;return!!a&&(a.dataset.rem!=null||a.dataset.note!=null)};let late=false;
